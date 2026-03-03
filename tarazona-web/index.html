@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="es" style="scroll-behavior: smooth;"><head><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarazona Monumental | Patrimonio, Cultura y Legado</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    
+    
+    <!-- GSAP for advanced animations -->
+    
+    
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --color-accent: #BF750F;
+            --color-accent-light: #D98A1C;
+            --color-accent-dark: #965A0A;
+            --color-dark: #342516;
+            --color-dark-light: #4A3622;
+            --color-dark-super: #1a120b;
+            --color-warm: #FDFBF7;
+            --color-warm-alt: #F5F2EB;
+            --color-white: #FFFFFF;
+            
+            --font-serif: 'Nyght Serif', serif;
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            
+            --container-width: 1920px;
+            --padding-x: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            :root { --padding-x: 3rem; }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-warm);
+            color: var(--color-dark);
+            font-family: var(--color-sans);
+            font-family: 'Plus Jakarta Sans', sans-serif; /* Fallback */
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            cursor: none; /* Custom cursor */
+        }
+
+        ::selection {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        button { background: none; border: none; cursor: pointer; font-family: inherit; }
+        ul { list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+
+        /* --- FONTS (Nyght Serif Local) --- */
+        /* Nota: Asumo que los archivos de fuente existen en la ruta ./fonts/ como en tu original */
+        @font-face { font-family: 'Nyght Serif'; src: url('./fonts/300-NyghtSerif-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+        @font-face { font-family: 'Nyght Serif'; src: url('./fonts/300-NyghtSerif-LightItalic.woff2') format('woff2'); font-weight: 300; font-style: italic; font-display: swap; }
+        @font-face { font-family: 'Nyght Serif'; src: url('./fonts/400-NyghtSerif-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+        @font-face { font-family: 'Nyght Serif'; src: url('./fonts/400-NyghtSerif-RegularItalic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+        @font-face { font-family: 'Nyght Serif'; src: url('./fonts/700-NyghtSerif-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-left: var(--padding-x);
+            padding-right: var(--padding-x);
+        }
+        .container-fluid {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding-left: var(--padding-x);
+            padding-right: var(--padding-x);
+        }
+        .hidden { display: none !important; }
+        @media (min-width: 768px) { .md-block { display: block !important; } }
+        @media (min-width: 1024px) { .lg-flex { display: flex !important; } .lg-block { display: block !important; } }
+        @media (min-width: 1280px) { .xl-flex { display: flex !important; } .xl-hidden { display: none !important; } }
+
+        /* --- VISUAL BUILDER --- */
+        /* --- CUSTOM CURSOR --- */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot { width: 8px; height: 8px; background-color: var(--color-accent); }
+        .cursor-outline {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(191, 117, 15, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        body.hovering .cursor-outline {
+            width: 60px; height: 60px;
+            background-color: rgba(191, 117, 15, 0.1);
+            border-color: var(--color-accent);
+        }
+
+        /* --- NOISE OVERLAY --- */
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 90;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+        }
+
+        /* --- HEADER / NAVBAR --- */
+        header {
+            position: fixed; width: 100%; z-index: 50;
+            padding: 2rem var(--padding-x);
+            transition: all 0.5s ease;
+        }
+        header .header-inner {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: var(--container-width); margin: 0 auto; position: relative;
+        }
+        header .logo img { width: 300px; height: auto; object-fit: contain; }
+        
+        /* Nav Menu */
+        .nav-menu { display: flex; align-items: center; gap: 1rem; }
+        .nav-pill {
+            display: flex; align-items: center; gap: 1.5rem;
+            padding: 0.75rem 2rem; border-radius: 9999px;
+            background: transparent;
+        }
+        .nav-link {
+            display: flex; align-items: center; gap: 0.25rem;
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+            color: var(--color-white); transition: color 0.3s;
+        }
+        .nav-link:hover { color: var(--color-accent); }
+        .nav-link i { width: 12px; height: 12px; opacity: 0.7; }
+        
+        /* Dropdowns */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            position: absolute; top: 100%; left: 50%; transform: translateX(-50%) scaleY(0.9);
+            margin-top: 1rem; width: 16rem; padding: 0.75rem 0;
+            background: var(--color-dark-super); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 0.25rem; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            opacity: 0; pointer-events: none; transform-origin: top center;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .dropdown:hover .dropdown-menu { opacity: 1; transform: translateX(-50%) scaleY(1); pointer-events: all; }
+        .dropdown-item {
+            display: block; padding: 0.625rem 1.5rem;
+            font-size: 0.875rem; color: rgba(255,255,255,0.8);
+            transition: all 0.2s;
+        }
+        .dropdown-item:hover { background: rgba(255,255,255,0.05); color: var(--color-accent); }
+
+        /* Search Button */
+        .nav-search {
+            width: 3rem; height: 3rem; border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex; justify-content: center; align-items: center;
+            color: var(--color-white); transition: all 0.3s;
+        }
+        .nav-search:hover { background: var(--color-white); color: var(--color-dark); transform: scale(1.1); }
+
+        /* CTA Button */
+        .nav-cta {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.75rem 1.25rem; border-radius: 9999px;
+            border: 1px solid var(--color-white);
+            color: var(--color-white); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+            transition: all 0.3s;
+        }
+        .nav-cta:hover { background: var(--color-white); color: var(--color-dark); transform: translateY(-2px); box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+
+        /* Glass Modifier (applied by JS) */
+        header.glass-nav {
+            background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px);
+            padding: 0.5rem var(--padding-x); border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        header.glass-nav .nav-link { color: var(--color-dark); }
+        header.glass-nav .nav-link:hover { color: var(--color-accent); }
+        header.glass-nav .dropdown-menu { background: var(--color-white); border-color: rgba(0,0,0,0.08); }
+        header.glass-nav .dropdown-item { color: var(--color-dark); }
+        header.glass-nav .dropdown-item:hover { background: rgba(0,0,0,0.03); }
+        header.glass-nav .nav-search { border-color: rgba(0,0,0,0.15); color: var(--color-dark); }
+        header.glass-nav .nav-cta { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); }
+        header.glass-nav .nav-cta:hover { background: var(--color-accent-dark); border-color: var(--color-accent-dark); }
+        
+        /* Mobile Menu Btn */
+        .mobile-menu-btn { color: var(--color-white); z-index: 50; position: relative; }
+        header.glass-nav .mobile-menu-btn { color: var(--color-dark); }
+
+        /* --- HERO SECTION --- */
+        .hero { position: relative; height: 100vh; width: 100%; overflow: hidden; background: var(--color-dark); }
+        .hero-slides { position: absolute; inset: 0; z-index: 0; }
+        .slide {
+            position: absolute; inset: 0; background-size: cover; background-position: center;
+            opacity: 0; transition: opacity 2s ease; transform: scale(1.1);
+        }
+        .hero-overlay {
+            position: absolute; inset: 0; z-index: 10;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.2), rgba(0,0,0,0.9));
+        }
+        .hero-content {
+            position: relative; z-index: 20; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding-top: 5rem; padding-left: 1rem; padding-right: 1rem;
+        }
+        
+        .hero-subtitle {
+            display: block; color: rgba(255,255,255,0.7);
+            font-size: 0.75rem; letter-spacing: 0.4em; text-transform: uppercase; font-weight: 500;
+            transform: translateY(100%); /* Initial state for animation */
+        }
+        @media (min-width: 768px) { .hero-subtitle { font-size: 0.875rem; } }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 3.75rem; line-height: 0.9; font-weight: 400; font-style: italic; letter-spacing: -0.025em;
+            color: var(--color-white); mix-blend-mode: overlay;
+            transform: translateY(100%); opacity: 0;
+        }
+        .hero-title span {
+            font-style: normal; 
+            background: linear-gradient(to bottom right, #fff, rgba(255,255,255,0.6));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        @media (min-width: 768px) { .hero-title { font-size: 6rem; } }
+        @media (min-width: 1024px) { .hero-title { font-size: 10rem; } }
+
+        .hero-buttons {
+            display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem;
+            opacity: 0; transform: translateY(2.5rem);
+        }
+        @media (min-width: 768px) { .hero-buttons { flex-direction: row; } }
+
+        .btn-hero {
+            position: relative; overflow: hidden;
+            padding: 0.875rem 1.5rem; border-radius: 50em;
+            display: flex; align-items: center; gap: 1rem;
+            transition: all 0.3s;
+        }
+        .btn-hero .fill {
+            position: absolute; inset: 0; transform: translateY(101%);
+            transition: transform 0.3s; z-index: 0;
+        }
+        .btn-hero:hover .fill { transform: translateY(0); }
+        .btn-hero-content { position: relative; z-index: 10; display: flex; align-items: center; gap: 1rem; }
+        .btn-hero-text { text-align: left; }
+        .btn-hero-label { display: block; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px; }
+        .btn-hero-main { display: block; font-family: var(--font-serif); font-size: 1.25rem; line-height: 1; }
+
+        .btn-outline { background: rgba(255,255,255,0.05); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.2); }
+        .btn-outline:hover { border-color: var(--color-accent); }
+        .btn-outline .fill { background: var(--color-accent); }
+        .btn-outline .btn-hero-label { color: rgba(255,255,255,0.6); }
+        .btn-outline:hover .btn-hero-label { color: rgba(255,255,255,0.8); }
+        .btn-outline .btn-hero-main, .btn-outline i { color: var(--color-white); }
+
+        .btn-solid { background: var(--color-accent); color: var(--color-white); box-shadow: 0 10px 15px rgba(191,117,15,0.2); }
+        .btn-solid .fill { background: var(--color-white); }
+        .btn-solid:hover { color: var(--color-accent); }
+        .btn-solid .btn-hero-label { opacity: 0.8; }
+        
+        /* Mouse Scroll */
+        .mouse-scroll {
+            position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 30;
+            display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+        }
+        .mouse-icon {
+            width: 26px; height: 42px; border: 2px solid rgba(255,255,255,0.7); border-radius: 20px; position: relative;
+        }
+        .mouse-wheel {
+            width: 2px; height: 8px; background: white; position: absolute; top: 8px; left: 50%;
+            transform: translateX(-50%); border-radius: 2px; animation: scrollWheel 1.5s infinite;
+        }
+        @keyframes scrollWheel {
+            0% { opacity: 1; top: 8px; } 100% { opacity: 0; top: 20px; }
+        }
+
+        /* --- SERVICES GRID --- */
+        .services-grid {
+            position: relative; z-index: 30; background: var(--color-dark); color: var(--color-white);
+            display: grid; grid-template-columns: 1fr;
+            width: 100%; height: auto;
+        }
+        @media (min-width: 768px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(4, 1fr); height: 80vh; } }
+
+        .service-card {
+            position: relative; display: block; overflow: hidden;
+            height: 40vh; border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        @media (min-width: 1024px) { .service-card { height: 100%; } }
+
+        .service-card .overlay {
+            position: absolute; inset: 0; background: rgba(0,0,0,0.6); z-index: 10; transition: opacity 0.5s;
+        }
+        .service-card:hover .overlay { opacity: 0.3; }
+        
+        .service-card img {
+            position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+            transition: transform 1s; transform: scale(1);
+        }
+        .service-card:hover img { transform: scale(1.1); }
+
+        .service-content {
+            position: absolute; inset: 0; z-index: 20;
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 2.5rem; transition: all 0.5s;
+        }
+        @media (min-width: 1024px) { .service-content { padding: 3rem; } }
+
+        .service-label {
+            color: rgba(255,255,255,0.7); font-size: 0.75rem; font-weight: 500;
+            text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;
+            transform: translateY(1rem); opacity: 0; transition: all 0.5s;
+        }
+        .service-card:hover .service-label { transform: translateY(0); opacity: 1; }
+
+        .service-title {
+            font-family: var(--font-serif); font-size: 2.25rem; font-weight: 300; line-height: 1;
+            transform: translateY(0); transition: transform 0.5s;
+        }
+        @media (min-width: 1024px) { .service-title { font-size: 3rem; } }
+        .service-card:hover .service-title { transform: translateY(-0.5rem); }
+
+        .service-line {
+            height: 1px; width: 0; background: var(--color-white); margin-top: 1.5rem;
+            transition: width 0.7s;
+        }
+        .service-card:hover .service-line { width: 100%; }
+
+        /* Special Club Card */
+        .club-card .overlay { background: rgba(191, 117, 15, 0.9); mix-blend-mode: multiply; opacity: 1; }
+        .club-card:hover .overlay { opacity: 0.8; }
+        .club-card img { filter: grayscale(100%); }
+        .club-card .service-content { justify-content: center; align-items: center; text-align: center; }
+        .club-icon {
+            width: 4rem; height: 4rem; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3);
+            display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;
+            transition: transform 0.5s;
+        }
+        .club-card:hover .club-icon { transform: scale(1.25); }
+        .club-cta {
+            display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem;
+            padding: 0.5rem 1.5rem; border: 1px solid var(--color-white); border-radius: 50em;
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+            transition: all 0.3s;
+        }
+        .club-cta:hover { background: var(--color-white); color: var(--color-accent); }
+
+        /* --- AGENDA SECTION --- */
+        .section-agenda { padding: 6rem 0; position: relative; border-bottom: 1px solid rgba(52, 37, 22, 0.05); }
+        .section-header { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(52, 37, 22, 0.1); }
+        @media (min-width: 1024px) { .section-header { flex-direction: row; } }
+        
+        .subtitle { color: rgba(52, 37, 22, 0.4); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 0.5rem; display: block; }
+        .title { font-family: var(--font-serif); font-size: 3rem; color: var(--color-dark); }
+        @media (min-width: 768px) { .title { font-size: 3.75rem; } }
+
+        .filters { display: flex; gap: 0.5rem; margin-top: 1.5rem; overflow-x: auto; padding-bottom: 0.5rem; width: 100%; }
+        @media (min-width: 1024px) { .filters { width: auto; margin-top: 0; padding-bottom: 0; } }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem; border-radius: 50em;
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+            white-space: nowrap; transition: all 0.3s;
+        }
+        .filter-btn.active { background: var(--color-dark); color: var(--color-white); }
+        .filter-btn.active:hover { background: var(--color-accent); }
+        .filter-btn.outline { background: var(--color-white); border: 1px solid rgba(52,37,22,0.1); color: var(--color-dark); }
+        .filter-btn.outline:hover { border-color: var(--color-dark); }
+
+        .agenda-layout { display: flex; flex-direction: column; gap: 3rem; }
+        @media (min-width: 1024px) { .agenda-layout { flex-direction: row; } }
+
+        /* Calendar Widget */
+        .calendar-widget {
+            background: var(--color-white); padding: 2rem;
+            box-shadow: 0 10px 30px rgba(52,37,22,0.05);
+            border-radius: 0.25rem; border: 1px solid rgba(52,37,22,0.05);
+        }
+        @media (min-width: 1024px) { .calendar-col { width: 33.333%; } .calendar-widget { position: sticky; top: 8rem; } }
+        @media (min-width: 1024px) { .events-col { width: 66.666%; } }
+        
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .calendar-header h3 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; }
+        
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1rem 0; text-align: center; margin-bottom: 2rem; }
+        .cal-head { font-size: 0.75rem; font-weight: 700; color: rgba(52,37,22,0.4); }
+        .cal-day {
+            width: 2rem; height: 2rem; margin: 0 auto; display: flex; justify-content: center; align-items: center;
+            font-size: 0.875rem; color: rgba(52,37,22,0.6); border-radius: 50%; cursor: pointer; transition: all 0.2s;
+        }
+        .cal-day:hover { background: rgba(0,0,0,0.05); }
+        .cal-day.active { background: var(--color-accent); color: var(--color-white); box-shadow: 0 4px 10px rgba(191,117,15,0.3); }
+        .cal-day.has-event { font-weight: 700; color: var(--color-dark); position: relative; }
+        .cal-day.has-event:hover { color: var(--color-accent); background: rgba(191,117,15,0.1); }
+        .cal-day.has-event::after {
+            content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+            width: 4px; height: 4px; background: var(--color-accent); border-radius: 50%;
+        }
+
+        /* Event Cards */
+        .event-card {
+            background: var(--color-white); border: 1px solid rgba(52,37,22,0.05);
+            display: flex; flex-direction: column; gap: 1.5rem;
+            transition: all 0.3s; margin-bottom: 2rem;
+        }
+        .event-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        @media (min-width: 768px) { .event-card { flex-direction: row; padding: 1.5rem; } }
+        
+        .event-img { width: 100%; aspect-ratio: 4/3; position: relative; overflow: hidden; background: #f3f3f3; }
+        @media (min-width: 768px) { .event-img { width: 33.333%; } }
+        .event-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .event-card:hover .event-img img { transform: scale(1.1); }
+        .grayscale-hover { filter: grayscale(100%); }
+        .event-card:hover .grayscale-hover { filter: grayscale(0); }
+
+        .date-badge {
+            position: absolute; top: 1rem; left: 1rem; z-index: 10;
+            background: var(--color-white); padding: 0.5rem 0.75rem; text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); min-width: 3.5rem;
+        }
+        .date-day { display: block; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; line-height: 1; }
+        .date-month { display: block; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--color-accent); letter-spacing: 0.1em; margin-top: 2px; }
+
+        .event-content { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem; }
+        @media (min-width: 768px) { .event-content { padding: 0; } }
+
+        .event-meta { display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+        .event-type { color: var(--color-accent); }
+        .event-time { color: rgba(52,37,22,0.4); }
+
+        .event-title { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.75rem; line-height: 1.2; transition: color 0.3s; }
+        @media (min-width: 768px) { .event-title { font-size: 1.875rem; } }
+        .event-card:hover .event-title { color: var(--color-accent); }
+        
+        .event-desc { font-size: 0.875rem; color: rgba(52,37,22,0.6); line-height: 1.6; margin-bottom: 1rem; }
+        
+        .event-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid rgba(52,37,22,0.05); padding-top: 1rem; }
+        .event-loc { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: rgba(52,37,22,0.6); }
+        .event-loc i { width: 12px; height: 12px; }
+        .event-link { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid rgba(52,37,22,0.2); padding-bottom: 2px; transition: all 0.3s; }
+        .event-card:hover .event-link { color: var(--color-accent); border-color: var(--color-accent); }
+
+        /* --- NEWS SECTION --- */
+        .section-news { padding: 6rem 0; background: var(--color-warm-alt); border-top: 1px solid rgba(52,37,22,0.05); }
+        .news-header-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+        
+        .news-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+        @media (min-width: 768px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .news-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .news-card {
+            background: var(--color-white); border: 1px solid rgba(52,37,22,0.05);
+            display: flex; flex-direction: column; height: 100%;
+            transition: all 0.3s; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .news-card:hover { box-shadow: 0 15px 30px rgba(0,0,0,0.1); transform: translateY(-4px); }
+
+        .news-img-wrap { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; }
+        .news-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+        .news-card:hover .news-img-wrap img { transform: scale(1.05); }
+        
+        .news-tag {
+            position: absolute; top: 0; right: 0; 
+            font-size: 0.625rem; font-weight: 700; text-transform: uppercase; 
+            padding: 0.25rem 0.75rem; color: var(--color-white);
+        }
+        .bg-accent { background: var(--color-accent); }
+        .bg-dark { background: var(--color-dark); }
+
+        .news-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+        .news-date { font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(52,37,22,0.4); margin-bottom: 0.75rem; display: block; }
+        .news-title { font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.75rem; line-height: 1.3; transition: color 0.3s; }
+        .news-card:hover .news-title { color: var(--color-accent); }
+        .news-excerpt { font-size: 0.875rem; color: rgba(52,37,22,0.6); line-height: 1.6; margin-bottom: 1rem; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+        .news-read-more { margin-top: auto; font-size: 0.75rem; font-weight: 700; border-bottom: 1px solid transparent; width: max-content; transition: all 0.3s; }
+        .news-card:hover .news-read-more { color: var(--color-accent); border-color: var(--color-accent); }
+
+        /* --- PATRIMONIO SECTION --- */
+        .section-patrimonio { padding: 8rem 0; background: var(--color-dark); color: var(--color-white); position: relative; overflow: hidden; }
+        .patrimonio-intro { text-align: center; margin-bottom: 6rem; }
+        .patrimonio-intro span { color: var(--color-accent); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.3em; display: block; margin-bottom: 1.5rem; }
+        .patrimonio-intro h2 { font-family: var(--font-serif); font-size: 3.75rem; }
+        @media (min-width: 768px) { .patrimonio-intro h2 { font-size: 6rem; } }
+
+        .patrimonio-grid { display: grid; grid-template-columns: 1fr; gap: 4rem 2rem; }
+        @media (min-width: 768px) { .patrimonio-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .patrimonio-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .patrimonio-item { display: block;}
+        .patrimonio-img-box { position: relative; aspect-ratio: 3/4; overflow: hidden; border-radius: 0.125rem; margin-bottom: 1.5rem; }
+        .patrimonio-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s; }
+        .patrimonio-item:hover img { transform: scale(1.1); }
+        .patrimonio-overlay { position: absolute; inset: 0; background: rgba(191,117,15,0.2); mix-blend-mode: color; opacity: 0; transition: opacity 0.3s; z-index: 10; }
+        .patrimonio-item:hover .patrimonio-overlay { opacity: 1; }
+
+        .patrimonio-footer { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 1rem; transition: border-color 0.3s; }
+        .patrimonio-item:hover .patrimonio-footer { border-color: var(--color-accent); }
+        .patrimonio-title { font-family: var(--font-serif); font-size: 1.875rem; font-weight: 400; }
+        .patrimonio-num { font-size: 0.875rem; color: rgba(255,255,255,0.4); }
+
+        /* --- FOOTER --- */
+        footer { background: var(--color-dark-super); color: rgba(255,255,255,0.4); padding: 6rem 0; border-top: 1px solid rgba(255,255,255,0.05); position: relative; z-index: 20; }
+        .footer-content { display: flex; flex-direction: column; gap: 3rem; }
+        @media (min-width: 768px) { 
+            .footer-content { flex-direction: row; justify-content: space-between; align-items: flex-end; } 
+        }
+        
+        .footer-brand img { width: 5rem; height: 5rem; object-fit: contain; margin-bottom: 2rem; }
+        .footer-brand p { max-width: 20rem; }
+        .footer-lead { font-family: var(--font-serif); font-size: 1.125rem; color: rgba(255,255,255,0.8); margin-bottom: 0.5rem; }
+        .footer-sub { font-size: 0.875rem; }
+
+        .footer-links { display: flex; gap: 3rem; font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+        .link-col { display: flex; flex-direction: column; gap: 1rem; }
+        .footer-link:hover { color: var(--color-white); }
+
+        .footer-bottom { margin-top: 6rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; font-size: 0.75rem; opacity: 0.5; }
+    </style>
+<script src="https://unpkg.com/lucide@latest" data-builder-script-id="script-1"></script><script src="https://cdn.jsdelivr.net/npm/gsap@latest/dist/gsap.min.js" data-builder-script-id="script-2"></script><script src="https://cdn.jsdelivr.net/npm/gsap@latest/dist/ScrollTrigger.min.js" data-builder-script-id="script-3"></script></head>
+<body><div class="cursor-dot hidden md-block" style="left: 1805px; top: 23px;"></div><div class="cursor-outline hidden md-block"></div><div class="noise-overlay"></div><header id="navbar" class="">
+        <div class="header-inner">
+            <!-- Logo -->
+            <a href="#" class="logo hover-trigger">
+                <img src="./logo/fundacion-tarazona-monumental-logotipo-negativo.svg" alt="Fundación Tarazona Monumental" id="logo-img" data-negative="./logo/fundacion-tarazona-monumental-logotipo-negativo.svg" data-positive="./logo/fundacion-tarazona-monumental-logotipo.svg">
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="nav-menu xl-flex hidden">
+                <nav class="nav-pill">
+                    <!-- Dropdown 1 -->
+                    <div class="dropdown group">
+                        <button class="nav-link hover-trigger">Visita Tarazona <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item hover-trigger">Horarios y tarifas</a>
+                            <a href="#" class="dropdown-item hover-trigger">Entradas</a>
+                            <a href="#" class="dropdown-item hover-trigger">Dónde comer</a>
+                            <a href="#" class="dropdown-item hover-trigger">Dónde dormir</a>
+                            <a href="#" class="dropdown-item hover-trigger">Rutas turísticas</a>
+                            <a href="#" class="dropdown-item hover-trigger">Visita virtual</a>
+                        </div>
+                    </div>
+                    <!-- Dropdown 2 -->
+                    <div class="dropdown group">
+                        <button class="nav-link hover-trigger">Agenda cultural <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item hover-trigger">Actividades</a>
+                            <a href="#" class="dropdown-item hover-trigger">Exposiciones</a>
+                            <a href="#" class="dropdown-item hover-trigger">Eventos</a>
+                        </div>
+                    </div>
+                    <!-- Dropdown 3 -->
+                    <div class="dropdown group">
+                        <button class="nav-link hover-trigger">Patrimonio <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item hover-trigger">Monumentos</a>
+                            <a href="#" class="dropdown-item hover-trigger">Urbanismo y escultura</a>
+                            <a href="#" class="dropdown-item hover-trigger">Patrimonio inmaterial</a>
+                            <a href="#" class="dropdown-item hover-trigger">Patrimonio natural</a>
+                            <a href="#" class="dropdown-item hover-trigger">Historia</a>
+                            <a href="#" class="dropdown-item hover-trigger">Comarca de Tarazona</a>
+                            <a href="#" class="dropdown-item hover-trigger">Artistas plásticos</a>
+                            <a href="#" class="dropdown-item hover-trigger">Bibliografía</a>
+                        </div>
+                    </div>
+                    <!-- Dropdown 4 -->
+                    <div class="dropdown group">
+                        <button class="nav-link hover-trigger">Fundación <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item hover-trigger">Quiénes somos</a>
+                            <a href="#" class="dropdown-item hover-trigger">Patronato y misión</a>
+                            <a href="#" class="dropdown-item hover-trigger">Memorias y reconocimientos</a>
+                            <a href="#" class="dropdown-item hover-trigger">Plan de actuaciones</a>
+                            <a href="#" class="dropdown-item hover-trigger">Colabora (club de amigos)</a>
+                            <a href="#" class="dropdown-item hover-trigger">Restauración de patrimonio</a>
+                            <a href="#" class="dropdown-item hover-trigger">Gestión de patrimonio</a>
+                            <a href="#" class="dropdown-item hover-trigger">Difusión y promoción</a>
+                            <a href="#" class="dropdown-item hover-trigger">Formación</a>
+                        </div>
+                    </div>
+                    <!-- Dropdown 5 -->
+                    <div class="dropdown group">
+                        <button class="nav-link hover-trigger">Blog <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg></button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item hover-trigger">Noticias</a>
+                            <a href="#" class="dropdown-item hover-trigger">Educación / Divulgación</a>
+                        </div>
+                    </div>
+                    
+                    <button class="nav-search hover-trigger">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" style="width: 20px; height: 20px;" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+                    </button>
+                </nav>
+                
+                <a href="#" class="nav-cta hover-trigger">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="ticket" aria-hidden="true" style="width: 16px; height: 16px;" class="lucide lucide-ticket"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>
+                    Comprar Entradas
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Btn -->
+            <button id="mobile-menu-btn" class="mobile-menu-btn xl-hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" aria-hidden="true" style="width: 32px; height: 32px;" class="lucide lucide-menu"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+            </button>
+        </div>
+    </header><section class="hero">
+        <!-- Dynamic Slider Backgrounds -->
+        <div class="hero-slides">
+            <div class="slide" style="background-image: url(&quot;./img/cabecera.jpg&quot;); opacity: 0;"></div>
+            <div class="slide" style="background-image: url(&quot;./img/tarazona-monumental-ayuntamiento-tarazona.jpg&quot;); opacity: 1;"></div>
+            <div class="slide" style="background-image: url(&quot;./img/catedral.jpg&quot;); opacity: 0;"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <div style="overflow: hidden; margin-bottom: 1.5rem;">
+                <span class="gsap-hero-subtitle hero-subtitle" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+                    Fundación Tarazona Monumental
+                </span>
+            </div>
+            <div style="overflow: hidden; margin-bottom: 2rem;">
+                <h1 class="gsap-hero-title hero-title" style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">
+                    Descubre <span>Tarazona</span></h1>
+            </div>
+            
+            <div class="gsap-hero-cta hero-buttons" style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">
+                <a href="#" class="btn-hero btn-outline hover-trigger">
+                    <div class="fill"></div>
+                    <div class="btn-hero-content">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" aria-hidden="true" style="width: 20px; height: 20px; color: white;" class="lucide lucide-clock"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+                        <div class="btn-hero-text">
+                            <span class="btn-hero-label">Consultar</span>
+                            <span class="btn-hero-main">Horarios</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="#" class="btn-hero btn-solid hover-trigger">
+                    <div class="fill"></div>
+                    <div class="btn-hero-content">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="ticket" aria-hidden="true" style="width: 20px; height: 20px;" class="lucide lucide-ticket"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>
+                        <div class="btn-hero-text">
+                            <span class="btn-hero-label">Comprar</span>
+                            <span class="btn-hero-main">Entradas</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Mouse Scroll Indicator -->
+        <div class="mouse-scroll">
+            <div class="mouse-icon">
+                <div class="mouse-wheel"></div>
+            </div>
+        </div>
+    </section><section class="services-grid">
+        <!-- Service 1 -->
+        <a href="#" class="service-card hover-trigger">
+            <div class="overlay"></div>
+            <img src="./img/donde-comer.jpg">
+            <div class="service-content">
+                <span class="service-label">Gastronomía</span>
+                <h3 class="service-title">Dónde<br>Comer</h3>
+                <div class="service-line"></div>
+            </div>
+        </a>
+        <!-- Service 2 -->
+        <a href="#" class="service-card hover-trigger">
+            <div class="overlay"></div>
+            <img src="./img/donde-dormir.jpg">
+            <div class="service-content">
+                <span class="service-label">Alojamiento</span>
+                <h3 class="service-title">Dónde<br>Dormir</h3>
+                <div class="service-line"></div>
+            </div>
+        </a>
+        <!-- Service 3 -->
+        <a href="#" class="service-card hover-trigger">
+            <div class="overlay"></div>
+            <img src="./img/rutas-turisticas.jpg">
+            <div class="service-content">
+                <span class="service-label">Experiencias</span>
+                <h3 class="service-title">Rutas<br>Turísticas</h3>
+                <div class="service-line"></div>
+            </div>
+        </a>
+        <!-- Service 4 (Club) -->
+        <a href="#" class="service-card club-card hover-trigger">
+            <div class="overlay"></div>
+            <img src="./img/club-de-amigos.jpg">
+            <div class="service-content">
+                <div class="club-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="heart" aria-hidden="true" style="width: 24px; height: 24px; color: white;" class="lucide lucide-heart"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg>
+                </div>
+                <h3 class="service-title" style="margin-bottom: 1rem;">Club de<br>Amigos</h3>
+                <span class="club-cta">
+                    Únete ahora
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" style="width: 14px; height: 14px;" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </span>
+            </div>
+        </a>
+    </section><section class="section-agenda">
+        <div class="container">
+            <!-- Header & Filters -->
+            <div class="section-header">
+                <div>
+                    <span class="subtitle">Fundación Tarazona Monumental</span>
+                    <h2 class="title">Agenda Cultural</h2>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active">Todo</button>
+                    <button class="filter-btn outline">Actividades</button>
+                    <button class="filter-btn outline">Exposiciones</button>
+                    <button class="filter-btn outline">Eventos</button>
+                </div>
+            </div>
+            
+            <div class="agenda-layout">
+                <!-- Left Column: Calendar Widget -->
+                <div class="calendar-col">
+                    <div class="calendar-widget">
+                        <div class="calendar-header">
+                            <h3>Octubre 2026</h3>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button style="padding: 0.25rem;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" aria-hidden="true" style="width: 16px;" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"></path></svg></button>
+                                <button style="padding: 0.25rem;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" style="width: 16px;" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"></path></svg></button>
+                            </div>
+                        </div>
+                        <!-- Simple Calendar Grid -->
+                        <div class="calendar-grid">
+                            <span class="cal-head">L</span><span class="cal-head">M</span><span class="cal-head">X</span><span class="cal-head">J</span><span class="cal-head">V</span><span class="cal-head">S</span><span class="cal-head">D</span>
+                            <span></span><span></span><span></span>
+                            <span class="cal-day">1</span><span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day has-event">4</span>
+                            <span class="cal-day">5</span><span class="cal-day">6</span><span class="cal-day">7</span><span class="cal-day">8</span>
+                            <span class="cal-day">9</span><span class="cal-day active">10</span><span class="cal-day">11</span><span class="cal-day">12</span>
+                            <span class="cal-day">13</span><span class="cal-day">14</span><span class="cal-day has-event">15</span><span class="cal-day">16</span>
+                            <span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day">20</span>
+                            <span class="cal-day">21</span><span class="cal-day has-event">22</span><span class="cal-day">23</span><span class="cal-day">24</span>
+                            <span class="cal-day">25</span><span class="cal-day">26</span><span class="cal-day">27</span><span class="cal-day">28</span>
+                            <span class="cal-day">29</span><span class="cal-day">30</span><span class="cal-day">31</span>
+                        </div>
+                        
+                        <div style="padding-top: 1rem; border-top: 1px solid rgba(52,37,22,0.1); font-size: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="width: 8px; height: 8px; background: var(--color-dark); border-radius: 50%;"></span>
+                                <span style="text-transform: uppercase; letter-spacing: 0.05em; color: rgba(52,37,22,0.6);">Evento hoy</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="width: 8px; height: 8px; background: #ddd; border-radius: 50%;"></span>
+                                <span style="text-transform: uppercase; letter-spacing: 0.05em; color: rgba(52,37,22,0.6);">Sin programación</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Event List -->
+                <div class="events-col">
+                    <!-- Event Card 1 -->
+                    <article class="event-card hover-trigger">
+                        <div class="event-img">
+                            <div class="date-badge">
+                                <span class="date-day">04</span>
+                                <span class="date-month">Oct</span>
+                            </div>
+                            <img src="./img/agenda-1.jpg">
+                        </div>
+                        <div class="event-content">
+                            <div>
+                                <div class="event-meta">
+                                    <span class="event-type">Actividad</span>
+                                    <span class="event-time">11:00h</span>
+                                </div>
+                                <h3 class="event-title">Ruta del Patrimonio Industrial</h3>
+                                <p class="event-desc">Un recorrido por las antiguas fábricas textiles y harineras que marcaron el siglo XIX en Tarazona, descubriendo la arquitectura del ladrillo.</p>
+                            </div>
+                            <div class="event-footer">
+                                <div class="event-loc">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg> Oficina Turismo
+                                </div>
+                                <span class="event-link">Inscribirse</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Event Card 2 -->
+                    <article class="event-card hover-trigger">
+                        <div class="event-img">
+                            <div class="date-badge">
+                                <span class="date-day">10</span>
+                                <span class="date-month">Oct</span>
+                            </div>
+                            <img src="./img/agenda-2.jpg" class="grayscale-hover">
+                        </div>
+                        <div class="event-content">
+                            <div>
+                                <div class="event-meta">
+                                    <span class="event-type">Exposición</span>
+                                    <span class="event-time">Inauguración 19:00h</span>
+                                </div>
+                                <h3 class="event-title">Raíces de Barro</h3>
+                                <p class="event-desc">Muestra antológica de cerámica contemporánea aragonesa en el claustro del Palacio de Eguarás. Una fusión de tradición y vanguardia.</p>
+                            </div>
+                            <div class="event-footer">
+                                <div class="event-loc">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg> Palacio de Eguarás
+                                </div>
+                                <span class="event-link">Ver Detalles</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Event Card 3 -->
+                    <article class="event-card hover-trigger">
+                         <div class="event-img">
+                            <div class="date-badge">
+                                <span class="date-day">15</span>
+                                <span class="date-month">Oct</span>
+                            </div>
+                            <img src="./img/agenda-3.jpg">
+                        </div>
+                        <div class="event-content">
+                            <div>
+                                <div class="event-meta">
+                                    <span class="event-type">Conferencia</span>
+                                    <span class="event-time">18:30h</span>
+                                </div>
+                                <h3 class="event-title">La Tarazona Hebrea</h3>
+                                <p class="event-desc">Charla magistral sobre la importancia de la judería de Tarazona y la reciente recuperación de documentos históricos.</p>
+                            </div>
+                            <div class="event-footer">
+                                <div class="event-loc">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" aria-hidden="true" class="lucide lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg> Salón de Actos
+                                </div>
+                                <span class="event-link">Asistir</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section><section class="section-news">
+        <div class="container">
+            <div class="news-header-row">
+                <div>
+                    <span class="subtitle" style="color: var(--color-accent);">Fundación</span>
+                    <h2 class="title" style="font-size: 2.5rem;">Noticias y actualidad</h2>
+                </div>
+                <a href="#" class="hidden md-block" style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid var(--color-dark); padding-bottom: 4px; transition: color 0.3s;">
+                    Ver todas las noticias
+                </a>
+            </div>
+            
+            <div class="news-grid">
+                <!-- News Card 1 -->
+                <article class="news-card hover-trigger">
+                    <div class="news-img-wrap">
+                        <img src="./img/noticias.jpg">
+                        <span class="news-tag bg-accent">Restauración</span>
+                    </div>
+                    <div class="news-body">
+                        <span class="news-date">22 Enero, 2024</span>
+                        <h3 class="news-title">Nueva iluminación monumental en el Palacio Episcopal</h3>
+                        <p class="news-excerpt">El proyecto busca realzar los detalles renacentistas del edificio reduciendo el consumo energético mediante tecnología LED de última generación.</p>
+                        <span class="news-read-more">Leer más</span>
+                    </div>
+                </article>
+                <!-- News Card 2 -->
+                <article class="news-card hover-trigger">
+                    <div class="news-img-wrap">
+                        <img src="./img/noticias-2.jpg">
+                        <span class="news-tag bg-dark">Formación</span>
+                    </div>
+                    <div class="news-body">
+                        <span class="news-date">15 Enero, 2024</span>
+                        <h3 class="news-title">Éxito de participación en las jornadas de patrimonio</h3>
+                        <p class="news-excerpt">Más de 200 expertos se reunieron en Tarazona para debatir sobre el futuro de la gestión del patrimonio cultural en entornos rurales.</p>
+                        <span class="news-read-more">Leer más</span>
+                    </div>
+                </article>
+                <!-- News Card 3 -->
+                <article class="news-card hover-trigger">
+                    <div class="news-img-wrap">
+                        <img src="./img/noticias-3.jpg">
+                        <span class="news-tag bg-dark">Obras</span>
+                    </div>
+                    <div class="news-body">
+                        <span class="news-date">08 Enero, 2024</span>
+                        <h3 class="news-title">Comienzan las obras de la Fase II en el Atrio</h3>
+                        <p class="news-excerpt">Los trabajos se centrarán en la consolidación de los muros perimetrales y la restauración de los pavimentos originales del siglo XVI.</p>
+                        <span class="news-read-more">Leer más</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section><section class="section-patrimonio">
+        <div class="container" style="position: relative; z-index: 10;">
+            <div class="patrimonio-intro gsap-fade-up" style="translate: none; rotate: none; scale: none; opacity: 0; transform: translate(0px, 50px);">
+                <span>Descubre</span>
+                <h2>El Patrimonio</h2>
+            </div>
+            
+            <div class="patrimonio-grid">
+                <!-- Item 1 -->
+                <a href="#" class="patrimonio-item hover-trigger">
+                    <div class="patrimonio-img-box">
+                        <div class="patrimonio-overlay"></div>
+                        <img src="./img/monumentos.jpg">
+                    </div>
+                    <div class="patrimonio-footer">
+                        <h3 class="patrimonio-title">Monumentos</h3>
+                        <span class="patrimonio-num">01</span>
+                    </div>
+                </a>
+                <!-- Item 2 -->
+                <a href="#" class="patrimonio-item hover-trigger">
+                     <div class="patrimonio-img-box">
+                        <div class="patrimonio-overlay"></div>
+                        <img src="./img/urbanismo.jpg">
+                    </div>
+                    <div class="patrimonio-footer">
+                        <h3 class="patrimonio-title">Urbanismo</h3>
+                        <span class="patrimonio-num">02</span>
+                    </div>
+                </a>
+                <!-- Item 3 -->
+                <a href="#" class="patrimonio-item hover-trigger">
+                     <div class="patrimonio-img-box">
+                        <div class="patrimonio-overlay"></div>
+                        <img src="./img/inmaterial.jpg">
+                    </div>
+                    <div class="patrimonio-footer">
+                        <h3 class="patrimonio-title">Patrimonio inmaterial</h3>
+                        <span class="patrimonio-num">03</span>
+                    </div>
+                </a>
+                <!-- Item 4 -->
+                <a href="#" class="patrimonio-item hover-trigger">
+                     <div class="patrimonio-img-box">
+                        <div class="patrimonio-overlay"></div>
+                        <img src="./img/natural.jpg">
+                    </div>
+                    <div class="patrimonio-footer">
+                        <h3 class="patrimonio-title">Patrimonio natural</h3>
+                        <span class="patrimonio-num">04</span>
+                    </div>
+                </a>
+                <!-- Item 5 -->
+                <a href="#" class="patrimonio-item hover-trigger">
+                     <div class="patrimonio-img-box">
+                        <div class="patrimonio-overlay"></div>
+                        <img src="./img/historia.jpg">
+                    </div>
+                    <div class="patrimonio-footer">
+                        <h3 class="patrimonio-title">Historia</h3>
+                        <span class="patrimonio-num">05</span>
+                    </div>
+                </a>
+                <!-- Item 6 -->
+                <a href="#" class="patrimonio-item hover-trigger">
+                     <div class="patrimonio-img-box">
+                        <div class="patrimonio-overlay"></div>
+                        <img src="./img/comarca.jpeg">
+                    </div>
+                    <div class="patrimonio-footer">
+                        <h3 class="patrimonio-title">La Comarca</h3>
+                        <span class="patrimonio-num">06</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section><footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="./logo/fundacion-tarazona-monumental-logotipo-negativo.svg" alt="Fundación Tarazona Monumental">
+                    <p class="footer-lead">Fundación Tarazona Monumental.</p>
+                    <p class="footer-sub">Plaza de España, 8, 50500 Tarazona (Zaragoza)</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-col">
+                        <a href="#" class="footer-link hover-trigger">Facebook</a>
+                        <a href="#" class="footer-link hover-trigger">Instagram</a>
+                    </div>
+                    <div class="link-col">
+                        <a href="#" class="footer-link hover-trigger">Aviso Legal</a>
+                        <a href="#" class="footer-link hover-trigger">Contacto</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 Tarazona Monumental</p>
+                <p>Designed with Passion</p>
+            </div>
+        </div>
+    </footer><div>
+            
+            
+            
+            
+            
+
+            
+
+            
+        </div><div>
+            
+            
+            
+            
+            
+
+            
+
+            
+        </div><div>
+            
+            
+            
+            
+            
+
+            
+
+            
+        </div><div>
+            
+            
+            
+            
+            
+
+            
+
+            
+        </div><div>
+            
+            
+            
+            
+            
+
+            
+
+                
+
+                
+
+                
+            
+
+            
+        </div>
+    <!-- Custom Cursor -->
+    
+    
+    
+    <!-- Noise Texture -->
+    
+    
+    <!-- Navigation -->
+    
+    
+    <!-- Hero Section -->
+    
+    
+    <!-- Services Grid -->
+    
+    
+    <!-- Agenda Cultural -->
+    
+    
+    <!-- News Grid -->
+    
+    
+    <!-- Patrimonio Grid -->
+    
+    
+    <!-- Footer -->
+    
+
+    <!-- Load Builder Button -->
+    <script src="/builder/visual-builder-loader.js" data-visual-builder-loader="true" defer=""></script>
+
+
+    
+    
+
+
+
+    
+
+<script data-builder-script-id="script-4">
+        lucide.createIcons();
+
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = `${e.clientX}px`;
+            cursorDot.style.top = `${e.clientY}px`;
+            
+            cursorOutline.animate({
+                left: `${e.clientX}px`,
+                top: `${e.clientY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        const hoverTriggers = document.querySelectorAll('.hover-trigger');
+        hoverTriggers.forEach(trigger => {
+            trigger.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+            trigger.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+        });
+
+        // GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        const tl = gsap.timeline();
+        tl.to('.gsap-hero-subtitle', { y: 0, duration: 1, ease: 'power4.out', delay: 0.5 })
+          .to('.gsap-hero-title', { y: 0, opacity: 1, duration: 1.5, ease: 'power4.out' }, "-=0.8")
+          .to('.gsap-hero-cta', { y: 0, opacity: 1, duration: 1, ease: 'power3.out' }, "-=1");
+
+        const fadeUpElements = document.querySelectorAll('.gsap-fade-up');
+        fadeUpElements.forEach(el => {
+            gsap.fromTo(el, 
+                { y: 50, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 85%' } }
+            );
+        });
+
+        // Navbar Logic
+        const navbar = document.getElementById('navbar');
+        const logoImg = document.getElementById('logo-img');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav');
+                if (logoImg) {
+                    logoImg.src = logoImg.dataset.positive;
+                }
+            } else {
+                navbar.classList.remove('glass-nav');
+                if (logoImg) {
+                    logoImg.src = logoImg.dataset.negative;
+                }
+            }
+        });
+
+        // Simple Slider Logic
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        if(slides.length > 0) {
+            slides[0].style.opacity = '1';
+            setInterval(() => {
+                slides[currentSlide].style.opacity = '0';
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].style.opacity = '1';
+            }, 5000);
+        }
+
+    </script></body></html>
